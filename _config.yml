@@ -12,3 +12,8 @@ header_pages:
   - docs/layers/index.md
   - docs/rules/index.md
   - CHANGELOG.md
+# Working pages for the repository, not part of the specification: kept off
+# the published site (Dermot's ruling of 29 November 2026).
+exclude:
+  - CLAUDE.md
+  - TestingStrategy.md

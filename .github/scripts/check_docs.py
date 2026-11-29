@@ -271,7 +271,7 @@ def adm_value(text: str, key: str) -> str | None:
 
 
 def adm_data(version: str, released: str) -> list[str]:
-    """_data/adm.yml, which GitHub's branch build publishes as it stands, names the newest release."""
+    """_data/adm.yml, which the PR build reads as it stands, names the newest release."""
     path = ROOT / "_data" / "adm.yml"
     if not path.exists():
         return ["_data/adm.yml: not found; the site's displayed version is read from it"]

@@ -14,13 +14,14 @@ Do **not** install Jekyll or run a local build. The site is built entirely by CI
 
 - `.github/workflows/pages.yml` runs on every push to `main` (and manual dispatch): it derives the ADM version from the latest git tag and **overwrites `_data/adm.yml`** with it, builds with `actions/jekyll-build-pages` (theme `minima`, kramdown, `baseurl: /architecture-definition-model` — see `_config.yml`), and deploys to GitHub Pages.
 - The Jekyll build is the final gate: broken front matter, a bad Liquid tag, or an invalid `_config.yml` fails the deploy.
+- `CLAUDE.md` and `TestingStrategy.md` are working pages for the repository and are kept off the site by `_config.yml`'s `exclude` (Dermot's ruling of 29 November 2026).
 - On pull requests two jobs run (`.github/workflows/check.yml`; see `TestingStrategy.md`): a source check (one front-matter block per page, a recognised normative-status line on every page, internal links resolve, the README's ADR table and testing list match the pages on disk, and since 12 November 2026 the newest `CHANGELOG.md` release, `_data/adm.yml` and the tag the deploy would publish agree) and, since 7 November 2026, the same Jekyll build step the deploy uses, built against the tracked `_data/adm.yml` and uploaded nowhere, so a Liquid or `_config.yml` break fails the pull request rather than the deploy of `main`. Each claim the README makes names the check that proves it, or says "no test yet" — never a check that does not exist.
 
 `TestingStrategy.md` covers this in full — what runs, why nothing else does, and the candidate checks (Markdown lint). Read it before adding any check; extend it rather than duplicating its content here.
 
 ## Versioning
 
-The site's displayed version (`docs/index.md` reads `site.data.adm.version`) comes from whichever of two builds deployed last (as observed 12 November 2026): GitHub's own branch build reads the tracked `_data/adm.yml`, and `pages.yml` regenerates that file from the newest reachable git tag; both publish on every push to `main`. So the tracked copy is not only for reference, and the PR source check keeps it, the changelog and the tag in agreement. Which build should publish is Dermot's call. The tracked copy is bumped on release alongside the `CHANGELOG.md` roll and the matching `vX.Y.Z` tag (its own comment says so). `CHANGELOG.md` follows Semantic Versioning with an `[Unreleased]` section; pre-1.0, minor versions may still refine normative semantics.
+The site's displayed version (`docs/index.md` reads `site.data.adm.version`) comes from `pages.yml`, which regenerates `_data/adm.yml` from the newest reachable git tag. Since 29 November 2026 the Pages source is GitHub Actions, so `pages.yml` is the only build that publishes (Dermot's ruling that day); until then GitHub's own branch build also published, reading the tracked `_data/adm.yml`, and the site showed whichever deployed last. The tracked copy is still what the PR build reads, and the PR source check keeps it, the changelog and the tag in agreement. The tracked copy is bumped on release alongside the `CHANGELOG.md` roll and the matching `vX.Y.Z` tag (its own comment says so). `CHANGELOG.md` follows Semantic Versioning with an `[Unreleased]` section; pre-1.0, minor versions may still refine normative semantics.
 
 ## Structure and conventions
 
@@ -55,9 +56,10 @@ Top-level navigation lives in two places: `_config.yml`'s `header_pages` (the si
 
 ## Which model does which work
 
-Dermot's direction, 2026-10-11: the account-wide split recorded in `star-rangers`' `CLAUDE.md`, applied here. Opus is the default. Fable is kept for narrative prose and image prompts and has no work in this repository, with one exception: a whole-repo next-improvement read.
+Dermot's direction, 2026-10-11: the account-wide split recorded in `star-rangers`' `CLAUDE.md`, applied here. Opus is the default. Fable is kept for narrative prose and image prompts and has no work in this repository, with two exceptions: a whole-repo next-improvement read, and a check script under Opus approval.
 
 - **Fable: whole-repo next-improvement reads.** Fable may read the whole repository and propose its next improvement (the `next-improvement` question); that is reading and proposing, and it widens no one's write reservations, so the protected parts stay Opus's (Dermot, 1 November 2026, "Accept all as recommended").
+- **Fable: check scripts under Opus approval.** Fable may write a change to the source-check script that its read proposes, and Opus reviews and approves the diff before it merges, as in PR #32 and #35 (Dermot, 29 November 2026, "All as recommended").
 - **Haiku: reading and trivial fixes.** Read-only searches, broken internal links, front-matter fixes and table drift the PR source check reports.
 - **Sonnet: code and tests.** Changes to `.github/workflows/` and the source-check script. (No application code lives here.)
 - **Opus: the protected parts.** Every page's content: the normative semantics, the ADRs, each page's normative-status line, and the README's disclaimer and IP notice. No model below Opus edits these, even where a gate would catch the mistake.
