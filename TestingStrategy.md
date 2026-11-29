@@ -29,11 +29,13 @@ against, so this file covers only subject 1.
   `_config.yml` fails the deploy. Since 12 November 2026 it writes the
   version without the tag's leading "v", the form the tracked file and the
   changelog use.
-- **GitHub's own branch build** ("pages build and deployment") — also on
-  every push to `main`, because the Pages source is set to deploy from the
-  `main` branch (as observed 12 November 2026). It builds the site as
-  committed, reading the tracked `_data/adm.yml`, and deploys seconds apart
-  from `pages.yml`; the later of the two is what the site serves.
+- **GitHub's own branch build** ("pages build and deployment") no longer
+  runs. Until 29 November 2026 the Pages source was the `main` branch, so
+  this build also ran on every push to `main`, read the tracked
+  `_data/adm.yml`, and deployed seconds apart from `pages.yml`, the later of
+  the two being what the site served. Since that day the Pages source is
+  GitHub Actions, so `pages.yml` is the only build that publishes (Dermot's
+  ruling of 29 November 2026).
 - **`.github/workflows/check.yml`** — on every pull request, two jobs. The
   `build` job (added 7 November 2026) runs the same
   `actions/jekyll-build-pages` step as the deploy, against the tracked
