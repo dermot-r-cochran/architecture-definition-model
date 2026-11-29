@@ -12,6 +12,10 @@ Version numbers follow [Semantic Versioning](https://semver.org/). While the spe
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
+The Context layer's allowed content gains external conditions and obligations; the ADR index and two testing-page links are fixed; every layer page links to its place in the Overview's running example, which now walks all ten layers; and the pull-request checks now hold front matter, normative-status lines, internal links and their anchors, the README's tables and the site's version records. The site is published by the `pages.yml` workflow alone, and the displayed version matches this changelog, `_data/adm.yml` and the `v0.2.0` git tag.
+
 ### Added
 - Context layer (`/layers/context/`, 7 November 2026): *Allowed Content* now lists *External conditions and obligations the system operates under*, the kind of statement the Overview's running example already places in Context (answers may affect regulated product usage; responses must be logged for review). The definition, the other allowed items and the forbidden list are unchanged.
 
